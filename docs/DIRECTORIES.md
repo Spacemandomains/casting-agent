@@ -1,23 +1,45 @@
-# Where to list your agent service
+# Get discovered: directory submissions (mostly automatic)
 
-Discovery is how agents find (and pay) you. This template ships the three
-things directories read: a live paid endpoint, `/openapi.json`, and
-`/.well-known/x402`. Submit in this order:
+Discovery is how agents find (and pay) you. Run this AFTER your service
+is deployed and its first payment has settled through the Coinbase CDP
+facilitator:
 
-1. **Coinbase Bazaar** — automatic. With CDP keys set, your endpoints are
-   cataloged after their first settled payment. Verify by searching the
-   Bazaar catalog for your payout address.
-2. **Agentic Market** (agentic.market) — mirrors the Bazaar catalog, and
-   offers Seller Tools validation for a direct listing.
-3. **x402scan** — register the endpoint URL; it probes `/openapi.json`
-   and unpaid calls for the 402 challenge (this template answers both,
-   including GET/HEAD probes).
-4. **402 Index, Agent402, x402dash, PayAPI Market, agent-tools.cloud** —
-   API/form submissions of your origin URL; each reads the same discovery
-   files.
-5. **Awesome-x402 lists on GitHub** — PR your service into the curated
-   lists for developer visibility.
+```bash
+# .env.local needs SERVICE_ORIGIN=https://your-service.vercel.app
+# and DIRECTORY_CONTACT_EMAIL=you@example.com
+npm run submit
+```
 
-Tips from production: prices and descriptions in listings come from
-`lib/agent-config.ts`, so keep that file's copy tight and current; a
-directory listing is only as good as the one-sentence description there.
+`scripts/submit-directories.mjs` reads your live `/.well-known/x402`
+and `/openapi.json`, then works through the places agents actually
+search:
+
+**Auto-submitted (free APIs, no account):**
+- **Agent402** — origin registered; crawler indexes every endpoint.
+- **x402dash** — each endpoint registered + verified; liveness monitored.
+- **402 Index** — each endpoint registered (human review follows;
+  decisions go to your contact email).
+- **agent-tools.cloud** — each endpoint auto-verified and listed
+  (requires DIRECTORY_CONTACT_EMAIL).
+- **x402-trust** — each endpoint queued; integrates within ~6 hours
+  and gets trust-scored.
+
+**Verified, not submitted (automatic by design):**
+- **Coinbase Bazaar** — catalogs endpoints from their first settled CDP
+  payment; the script scans the catalog and reports found / not-yet.
+  **Agentic Market** mirrors the Bazaar, so this covers both.
+
+**Guided (the script prints your exact links + data):**
+- **x402scan** — the main community explorer; its register page takes
+  30 seconds (origin in, done). No public API for the free flow.
+- **PayAPI Market** — web form. Its verification canary only covers
+  prices up to $0.10: pricier endpoints need a top-up of price x 1.2 in
+  USDC before PayAPI will test them. The script flags the amount and
+  NEVER pays it for you — that's your decision.
+- **x402-list** — free from your own domain; *.vercel.app hosts pay a
+  one-off $1 via its API. Also your decision.
+
+Re-runs are safe: results are logged to `submissions.log.json`
+(gitignored) and completed places are skipped. `--dry-run` prints every
+payload without sending; `--only bazaar,agent402` runs a subset;
+`--force` resubmits.
