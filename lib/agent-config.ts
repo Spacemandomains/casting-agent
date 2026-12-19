@@ -16,9 +16,9 @@ export interface ServiceDef {
 export const SERVICES: ServiceDef[] = [
   {
     slug: "casting-batch",
-    name: "Casting Batch — 5 candidates, dug for your role",
+    name: "Casting Agent — actor, model, dancer talent casting, 5 candidates per batch",
     description:
-      "AI casting for independent filmmakers: give the city, role, and character specifics from your call sheet; get a platform-by-platform dig plan (Instagram, TikTok, Facebook, X), yes-likelihood ranking criteria, a numbered batch-of-5 format, and a pitch template. $2.00 per batch of 5. No flyer, no waiting on emails.",
+      "AI casting agent for independent filmmakers and film production: cast actors, models, dancers, extras, and talent without posting a flyer. Give the city, role, and character specifics from your call sheet; get a platform-by-platform dig plan (Instagram, TikTok, Facebook, X), yes-likelihood ranking criteria, a numbered batch-of-5 format, and a pitch template. Candidates ranked by who would say yes. $2.00 per batch of 5. No flyer, no waiting on emails.",
     priceEnv: "PRICE_CASTING_BATCH",
     defaultPrice: "$2.00",
     inputExample: {
