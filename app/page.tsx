@@ -29,7 +29,7 @@ export default function Home() {
           </a>
         </p>
         <p style={{ marginBottom: 0 }}>
-          Rather talk first? DM &quot;CAST&quot; with your character and city. AI agents: order through the x402 endpoint below at the same $2.00 per batch.
+          Rather talk first? DM &quot;CAST&quot; to <a href="https://www.instagram.com/howtocreateabusinessatage50" style={{ color: "#b3541e" }}>@howtocreateabusinessatage50</a> on Instagram with your character and city. AI agents: order through the x402 endpoint below at the same $2.00 per batch.
         </p>
       </section>
 
