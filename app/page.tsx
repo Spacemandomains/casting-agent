@@ -15,6 +15,12 @@ export default function Home() {
         Hand the role to the agent.
       </h1>
       <p style={{ fontSize: 20, color: "#5c4a36" }}>{BRAND.tagline}</p>
+      <p style={{ fontFamily: sans, fontSize: 18 }}>
+        <strong>Batches ranked by who would say yes.</strong> And here is the part the flyer never fixes: there is a
+        lot of talent out there willing and looking for a project like yours — but most of them will never see your
+        flyer in a Facebook group, because they are not part of that group. They never discover your project. This
+        solves that problem: we go find them where they already are.
+      </p>
 
       <section style={{ background: "#fff", border: "2px solid #b3541e", borderRadius: 16, padding: 24, margin: "28px 0", fontFamily: sans }}>
         <h2 style={{ marginTop: 0, fontSize: 28 }}>Start here — filmmakers</h2>
@@ -36,7 +42,7 @@ export default function Home() {
       <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "36px 0", fontFamily: sans }}>
         <div style={{ background: "#fff", border: "1px solid #ecd9bd", borderRadius: 14, padding: 20 }}>
           <h2 style={{ marginTop: 0, fontSize: 18 }}>The flyer way</h2>
-          <p>Post in a Facebook casting group. Wait for emails. Sort the wrong people. Nobody replies.</p>
+          <p>Post in a Facebook casting group. Wait for emails. The talent who would say yes is not in that group, so they never see it. Nobody replies.</p>
         </div>
         <div style={{ background: "#2b2118", color: "#fff8ec", borderRadius: 14, padding: 20 }}>
           <h2 style={{ marginTop: 0, fontSize: 18 }}>The Casting Agent way</h2>
