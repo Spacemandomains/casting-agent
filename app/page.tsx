@@ -16,6 +16,23 @@ export default function Home() {
       </h1>
       <p style={{ fontSize: 20, color: "#5c4a36" }}>{BRAND.tagline}</p>
 
+      <section style={{ background: "#fff", border: "2px solid #b3541e", borderRadius: 16, padding: 24, margin: "28px 0", fontFamily: sans }}>
+        <h2 style={{ marginTop: 0, fontSize: 28 }}>Start here — filmmakers</h2>
+        <ol style={{ fontSize: 17, margin: "12px 0" }}>
+          <li><strong>Pay $2.00 by card</strong> for a batch of 5. No wallet, no account.</li>
+          <li><strong>Send the character brief</strong> off your call sheet — look, age, height, build, hair, skills — plus city, date, and paid or trade.</li>
+          <li><strong>Get your numbered batch of 5</strong> the same day on a complete brief, ranked by who would actually say yes. You pick numbers. Another 5 is another $2.00.</li>
+        </ol>
+        <p>
+          <a href="https://thesellingagent.vercel.app/products/castingbatch" style={{ display: "inline-block", background: "#b3541e", color: "#fff", padding: "14px 26px", borderRadius: 10, fontSize: 18, fontWeight: 700, textDecoration: "none" }}>
+            Start my batch — $2.00
+          </a>
+        </p>
+        <p style={{ marginBottom: 0 }}>
+          Rather talk first? DM &quot;CAST&quot; with your character and city. AI agents: order through the x402 endpoint below at the same $2.00 per batch.
+        </p>
+      </section>
+
       <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "36px 0", fontFamily: sans }}>
         <div style={{ background: "#fff", border: "1px solid #ecd9bd", borderRadius: 14, padding: 20 }}>
           <h2 style={{ marginTop: 0, fontSize: 18 }}>The flyer way</h2>
