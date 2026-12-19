@@ -111,6 +111,27 @@ export default function Home() {
           Card checkout · no account · no wallet · another 5 is another $2
         </p>
 
+
+        {/* ADD TO YOUR AGENT — prominent, all five named */}
+        <section className="ca-sans" style={{ margin: "30px auto 4px", maxWidth: 680, background: "#a30f18", color: "#fff8ec", border: "3px solid #241611", outline: "3px solid #c9962e", borderRadius: 14, padding: "20px 22px", textAlign: "center", boxShadow: "8px 10px 0 rgba(36,22,17,.85)" }}>
+          <h2 className="ca-serif" style={{ margin: "0 0 8px", fontSize: "clamp(22px,4.5vw,30px)", textTransform: "uppercase", lineHeight: 1.15 }}>
+            ★ Add Casting Agent to your agent ★
+          </h2>
+          <p style={{ margin: "0 0 12px", fontSize: 18 }}>
+            Add it to your <strong>ChatGPT, Gemini, Claude, Perplexity, or Grok</strong> agent — then just tell your agent who to cast.
+          </p>
+          <p style={{ margin: "0 0 10px", fontSize: 15 }}>
+            ChatGPT &amp; Claude: Settings → Connectors → Add custom connector → paste:
+          </p>
+          <pre style={{ background: "#fff8ec", color: "#241611", borderRadius: 8, padding: "12px 14px", overflowX: "auto", fontSize: 15, fontWeight: 700, margin: "0 0 10px" }}>
+            https://castingagent.vercel.app/api/mcp
+          </pre>
+          <p style={{ margin: 0, fontSize: 15 }}>
+            Gemini, Perplexity &amp; Grok: point your agent at{" "}
+            <a href="/skill.md" style={{ color: "#ffe9a8", fontWeight: 800 }}>castingagent.vercel.app/skill.md</a>
+          </p>
+        </section>
+
         <figure style={{ margin: "26px auto 2px", width: 230, maxWidth: "62vw", padding: 7, background: "#fffdf4", border: "2px dashed #c9962e", outline: "2px solid #241611", borderRadius: 4, boxShadow: "5px 6px 0 rgba(163,15,24,.85)", transform: "rotate(-2deg)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/director-chair.jpg" alt="A film director in a director's chair on set, reading a script in front of a red curtain" style={{ display: "block", width: "100%", height: "auto" }} />
@@ -182,7 +203,7 @@ ${JSON.stringify(svc.inputExample, null, 2)}`}
             Add Casting Agent <span style={{ color: "#a30f18" }}>to your agent</span>
           </h2>
           <p style={{ margin: "0 0 12px" }}>
-            Already run ChatGPT or Claude? Add this MCP connector and your agent can cast: Settings → Connectors → Add custom connector → paste:
+            Add Casting Agent to your ChatGPT, Gemini, Claude, Perplexity, or Grok agent. ChatGPT & Claude take the MCP connector: Settings → Connectors → Add custom connector → paste:
           </p>
           <pre style={{ background: "#fff8ec", border: "2px dashed #b97e14", borderRadius: 10, padding: 16, overflowX: "auto", fontSize: 15, margin: "0 0 12px" }}>
             https://castingagent.vercel.app/api/mcp
