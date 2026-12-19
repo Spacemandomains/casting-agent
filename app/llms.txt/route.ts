@@ -24,7 +24,12 @@ export async function GET() {
     "DM outreach and reply handling run through the filmmaker's own accounts with their approval:",
     "$499 setup + first month, then $199/month, no auto-charge.",
     "",
-    `Discovery: ${origin}/.well-known/x402 and ${origin}/openapi.json`,
+    "## Add to your agent (MCP)",
+    `ChatGPT / Claude custom connector: ${origin}/api/mcp (tools: casting_info, casting_batch).`,
+    `Gemini / Grok / Perplexity / any agent: read ${origin}/skill.md, then use the x402 endpoint or card checkout.`,
+    "MCP returns the dig plan and ordering routes; the paid dug batch is $2.00 via x402 or card. No free batches.",
+    "",
+    `Discovery: ${origin}/.well-known/x402, ${origin}/openapi.json, ${origin}/skill.md`,
   ];
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },

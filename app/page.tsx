@@ -175,6 +175,23 @@ ${JSON.stringify(svc.inputExample, null, 2)}`}
           </p>
         </section>
 
+
+        {/* ADD TO YOUR AGENT */}
+        <section className="ca-sans" style={{ fontSize: 16, marginTop: 36 }}>
+          <h2 className="ca-serif" style={{ margin: "0 0 8px", fontSize: 26, textTransform: "uppercase" }}>
+            Add Casting Agent <span style={{ color: "#a30f18" }}>to your agent</span>
+          </h2>
+          <p style={{ margin: "0 0 12px" }}>
+            Already run ChatGPT or Claude? Add this MCP connector and your agent can cast: Settings → Connectors → Add custom connector → paste:
+          </p>
+          <pre style={{ background: "#fff8ec", border: "2px dashed #b97e14", borderRadius: 10, padding: 16, overflowX: "auto", fontSize: 15, margin: "0 0 12px" }}>
+            https://castingagent.vercel.app/api/mcp
+          </pre>
+          <p style={{ margin: 0 }}>
+            Gemini, Grok, or Perplexity? Point your agent at <a href="/skill.md" style={{ color: "#a30f18" }}>castingagent.vercel.app/skill.md</a> — same $2.00 batch, same yes-ranked five.
+          </p>
+        </section>
+
         <div className="ca-rule" style={{ marginTop: 48 }}><span>★ ★ ★</span></div>
         <p style={{ textAlign: "center", margin: "0 0 28px" }}>{cta}</p>
 
@@ -182,7 +199,7 @@ ${JSON.stringify(svc.inputExample, null, 2)}`}
           <p className="ca-serif" style={{ fontSize: 18, color: "#241611", margin: "0 0 6px", letterSpacing: 2, textTransform: "uppercase" }}>★ {BRAND.name} ★</p>
           <p style={{ margin: "0 0 6px" }}>
             {priceFor(svc)} per batch of 5 · <a href="/.well-known/x402" style={{ color: "#a30f18" }}>/.well-known/x402</a> ·{" "}
-            <a href="/openapi.json" style={{ color: "#a30f18" }}>/openapi.json</a> · <a href="/llms.txt" style={{ color: "#a30f18" }}>/llms.txt</a>
+            <a href="/openapi.json" style={{ color: "#a30f18" }}>/openapi.json</a> · <a href="/llms.txt" style={{ color: "#a30f18" }}>/llms.txt</a> · <a href="/skill.md" style={{ color: "#a30f18" }}>/skill.md</a> · <a href="/api/mcp" style={{ color: "#a30f18" }}>/api/mcp</a>
           </p>
           <p style={{ margin: 0 }}>Sponsored by Back to the Domain — backtothedomain.store</p>
         </footer>

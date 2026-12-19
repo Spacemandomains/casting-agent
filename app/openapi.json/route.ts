@@ -47,7 +47,7 @@ export async function GET() {
     info: {
       title: BRAND.name,
       version: "1.0.0",
-      description: BRAND.tagline,
+      description: `${BRAND.tagline} MCP connector: ${origin}/api/mcp · Skill: ${origin}/skill.md`,
       contact: { name: BRAND.name, url: `${origin}/` },
     },
     servers: [{ url: origin }],

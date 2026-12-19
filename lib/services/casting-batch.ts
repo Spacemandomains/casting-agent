@@ -9,18 +9,12 @@ function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
 
-export async function castingBatchHandler(request: NextRequest): Promise<NextResponse> {
-  const parsed = await readJson(request);
-  if ("error" in parsed) return parsed.error;
-  const b = parsed.body;
+export function buildCastingBatch(b: Record<string, unknown>) {
   const city = typeof b.city === "string" ? b.city.trim() : "";
   const role = typeof b.role === "string" ? b.role.trim() : "";
   const character = typeof b.character_description === "string" ? b.character_description.trim() : "";
   if (!city || !role || !character) {
-    return NextResponse.json(
-      { error: "Missing required fields: city, role, character_description" },
-      { status: 400 },
-    );
+    return { error: "Missing required fields: city, role, character_description" } as const;
   }
   const date = typeof b.date === "string" ? b.date : "TBD — confirm before outreach";
   const terms = b.paid_or_trade === "trade" ? "trade" : "paid";
@@ -30,8 +24,7 @@ export async function castingBatchHandler(request: NextRequest): Promise<NextRes
   const c = slug(city);
   const r = slug(role);
 
-  try {
-    return NextResponse.json({
+  return {
       brief: { city, role, character_description: character, date, paid_or_trade: terms, production },
       batchSize: 5,
       pricePerBatch: "$2.00",
@@ -95,8 +88,17 @@ export async function castingBatchHandler(request: NextRequest): Promise<NextRes
         "Monitor replies on a cadence until the role is cast plus one backup.",
       ],
       honestBoundary:
-        "This endpoint returns the dig plan, ranking, batch format, and pitch. Sending DMs runs through the filmmaker's own accounts with their approval — that is the done-for-you Casting Agent layer ($499 setup + first month, then $199/month, no auto-charge), not an automated blast.",
-    });
+        "This returns the dig plan, ranking, batch format, and pitch. The dug batch of real candidates is the paid, operated fulfillment ($2.00/batch). Sending DMs runs through the filmmaker's own accounts with their approval — that is the done-for-you Casting Agent layer ($499 setup + first month, then $199/month, no auto-charge), not an automated blast.",
+  };
+}
+
+export async function castingBatchHandler(request: NextRequest): Promise<NextResponse> {
+  const parsed = await readJson(request);
+  if ("error" in parsed) return parsed.error;
+  try {
+    const result = buildCastingBatch(parsed.body);
+    if ("error" in result) return NextResponse.json(result, { status: 400 });
+    return NextResponse.json(result);
   } catch (err) {
     return fail(err instanceof Error ? err.message : "Casting batch failed");
   }
