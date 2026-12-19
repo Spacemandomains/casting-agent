@@ -109,6 +109,11 @@ export default function Home() {
         </p>
 
         {/* ── START HERE: TICKET STUB ── */}
+        <figure style={{ margin: "34px 0 6px", border: "6px solid #241611", outline: "3px solid #c9962e", borderRadius: 10, overflow: "hidden", boxShadow: "10px 12px 0 rgba(163,15,24,.85)", transform: "rotate(-.6deg)" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/director-chair.jpg" alt="A film director in a director's chair on set, reading a script in front of a red curtain" style={{ display: "block", width: "100%", height: "auto" }} />
+        </figure>
+
         <section className="ca-ticket ca-sans" style={{ margin: "38px 0" }}>
           <div className="ca-ticket-main">
             <p style={{ margin: 0, letterSpacing: 4, fontSize: 12, fontWeight: 800, textTransform: "uppercase", color: "#b97e14" }}>★ Box office ★</p>
