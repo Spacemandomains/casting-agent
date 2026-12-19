@@ -84,8 +84,10 @@ ${JSON.stringify(svc.inputExample, null, 2)}`}
       <p style={{ fontFamily: sans, fontSize: 17 }}>
         The endpoint hands you the dig. The done-for-you layer runs the whole casting — batches, pitches from your own
         accounts with your approval, replies worked until cast plus backup. <strong>$499 setup + first month, then
-        $199/month, no auto-charge.</strong> The agent never blasts DMs on its own; outreach runs through your accounts,
-        approved by you.
+        $199/month, no auto-charge.</strong> How your account connects: you sign in once in a session we run for you —
+        no API, no app to install, no password handed over in chat. Pitches go out from your own account, only to picks
+        you approved, and replies are worked until the role is cast plus one backup. The $2 batch needs no account at
+        all; connection only starts if you buy done-for-you.
       </p>
 
       <footer style={{ fontFamily: sans, color: "#8a7358", marginTop: 56, fontSize: 14 }}>
