@@ -68,193 +68,120 @@ const css = `
 
 export default function Home() {
   const svc = SERVICES[0];
+  const cta = (
+    <a className="ca-btn" href="https://thesellingagent.vercel.app/products/castingbatch">
+      ★ Start my batch — $2.00 ★
+    </a>
+  );
   return (
     <div className="ca-wrap">
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <div className="ca-curtain-base" />
       <div className="ca-curtain" />
-      <main style={{ maxWidth: 920, margin: "0 auto", padding: "44px 24px 80px", lineHeight: 1.6 }}>
+      <main style={{ maxWidth: 880, margin: "0 auto", padding: "36px 24px 72px", lineHeight: 1.55 }}>
 
-        {/* ── MARQUEE ── */}
         <header className="ca-marquee">
           <div className="ca-bulbs" />
           <p className="ca-sans" style={{ letterSpacing: 5, fontSize: 13, fontWeight: 800, textTransform: "uppercase", color: "#a30f18", margin: "6px 0 0" }}>
             ★ For independent filmmakers ★
           </p>
-          <p className="ca-serif ca-gold" style={{ fontSize: "clamp(38px,8vw,68px)", fontWeight: 900, letterSpacing: 3, margin: "2px 0", textTransform: "uppercase", lineHeight: 1.05 }}>
+          <p className="ca-serif ca-gold" style={{ fontSize: "clamp(38px,8vw,66px)", fontWeight: 900, letterSpacing: 3, margin: "2px 0 4px", textTransform: "uppercase", lineHeight: 1.05 }}>
             Casting Agent
-          </p>
-          <p className="ca-sans" style={{ letterSpacing: 4, fontSize: 13, fontWeight: 700, textTransform: "uppercase", color: "#5c4a36", margin: "0 0 6px" }}>
-            One night only — every night — your role, cast
           </p>
           <div className="ca-bulbs" />
           <div className="ca-starburst ca-sans">NOW<br />CASTING!</div>
         </header>
 
-        {/* ── HERO POSTER ── */}
-        <h1 className="ca-serif ca-hero">
-          Stop posting flyers.
+        {/* 30-SECOND TEST: what / what he gets / why $2 */}
+        <h1 className="ca-serif ca-hero" style={{ textAlign: "center" }}>
+          Your role. Cast.
           <br />
-          <span className="red">Hand the role to the agent.</span>
+          <span className="red">No flyer. No silence.</span>
         </h1>
-        <p className="ca-serif" style={{ fontSize: 21, fontStyle: "italic", color: "#5c4a36", margin: "10px 0 0" }}>{BRAND.tagline}</p>
-
-        <div className="ca-rule"><span>★ ★ ★</span></div>
-
-        <p className="ca-sans" style={{ fontSize: 19, margin: 0 }}>
-          <strong style={{ color: "#a30f18", fontSize: 21 }}>Batches ranked by who would say yes.</strong> And here is the part the flyer never fixes: there is a
-          lot of talent out there willing and looking for a project like yours — but most of them will never see your
-          flyer in a Facebook group, because they are not part of that group. They never discover your project. This
-          solves that problem: we go find them where they already are.
+        <p className="ca-sans" style={{ fontSize: 20, textAlign: "center", maxWidth: 640, margin: "14px auto 0" }}>
+          Send the character off your call sheet. We dig Instagram, TikTok, Facebook, and X and send back
+          <strong style={{ color: "#a30f18" }}> 5 candidates ranked by who would say yes</strong> — same day.
+        </p>
+        <p className="ca-sans" style={{ fontSize: 18, textAlign: "center", maxWidth: 640, margin: "12px auto 0", color: "#5c4a36" }}>
+          Why $2? Because the talent you want never sees your Facebook-group flyer — they&apos;re not in the group.
+          Days of silence, or five names today, for two dollars.
+        </p>
+        <p style={{ textAlign: "center", margin: "24px 0 6px" }}>{cta}</p>
+        <p className="ca-sans" style={{ textAlign: "center", margin: 0, fontSize: 15, color: "#5c4a36" }}>
+          Card checkout · no account · no wallet · another 5 is another $2
         </p>
 
-        {/* ── START HERE: TICKET STUB ── */}
-        <figure style={{ margin: "22px auto 2px", width: 230, maxWidth: "62vw", padding: 7, background: "#fffdf4", border: "2px dashed #c9962e", outline: "2px solid #241611", borderRadius: 4, boxShadow: "5px 6px 0 rgba(163,15,24,.85)", transform: "rotate(-2deg)" }}>
+        <figure style={{ margin: "26px auto 2px", width: 230, maxWidth: "62vw", padding: 7, background: "#fffdf4", border: "2px dashed #c9962e", outline: "2px solid #241611", borderRadius: 4, boxShadow: "5px 6px 0 rgba(163,15,24,.85)", transform: "rotate(-2deg)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/director-chair.jpg" alt="A film director in a director's chair on set, reading a script in front of a red curtain" style={{ display: "block", width: "100%", height: "auto" }} />
         </figure>
 
-        <section className="ca-ticket ca-sans" style={{ margin: "38px 0" }}>
+        {/* HOW: 3 steps */}
+        <section className="ca-ticket ca-sans" style={{ margin: "40px 0" }}>
           <div className="ca-ticket-main">
-            <p style={{ margin: 0, letterSpacing: 4, fontSize: 12, fontWeight: 800, textTransform: "uppercase", color: "#b97e14" }}>★ Box office ★</p>
-            <h2 className="ca-serif" style={{ margin: "4px 0 10px", fontSize: "clamp(28px,5vw,38px)", textTransform: "uppercase", lineHeight: 1.05 }}>
-              Start here — <span style={{ color: "#a30f18" }}>filmmakers</span>
+            <h2 className="ca-serif" style={{ margin: "0 0 12px", fontSize: "clamp(26px,5vw,36px)", textTransform: "uppercase", lineHeight: 1.05 }}>
+              Three steps. <span style={{ color: "#a30f18" }}>That&apos;s it.</span>
             </h2>
-            <ol style={{ fontSize: 17, margin: "10px 0 18px", paddingLeft: 22 }}>
-              <li><strong>Pay $2.00 by card</strong> for a batch of 5. No wallet, no account.</li>
-              <li><strong>Send the character brief</strong> off your call sheet — look, age, height, build, hair, skills — plus city, date, and paid or trade.</li>
-              <li><strong>Get your numbered batch of 5</strong> the same day on a complete brief, ranked by who would actually say yes. You pick numbers. Another 5 is another $2.00.</li>
+            <ol style={{ fontSize: 18, margin: 0, paddingLeft: 24, display: "grid", gap: 8 }}>
+              <li><strong>Pay $2.</strong></li>
+              <li><strong>Send the brief</strong> — look, age, height, build, hair, skills, city, date, paid or trade.</li>
+              <li><strong>Pick numbers.</strong> Your numbered batch of 5 lands same day on a complete brief.</li>
             </ol>
-            <p style={{ margin: "0 0 14px" }}>
-              <a className="ca-btn" href="https://thesellingagent.vercel.app/products/castingbatch">
-                ★ Start my batch — $2.00 ★
-              </a>
-            </p>
-            <p style={{ marginBottom: 0 }}>
-              Rather talk first? DM &quot;CAST&quot; to <a href="https://www.instagram.com/howtocreateabusinessatage50" style={{ color: "#a30f18", fontWeight: 700 }}>@howtocreateabusinessatage50</a> on Instagram with your character and city. AI agents: order through the x402 endpoint below at the same $2.00 per batch.
+            <p style={{ margin: "16px 0 0", fontSize: 16 }}>
+              Rather talk first? DM &quot;CAST&quot; to{" "}
+              <a href="https://www.instagram.com/howtocreateabusinessatage50" style={{ color: "#a30f18", fontWeight: 700 }}>@howtocreateabusinessatage50</a>.
             </p>
           </div>
           <div className="ca-ticket-stub"><div>ADMIT ONE ★ BATCH OF 5 ★ $2.00</div></div>
         </section>
 
-        {/* ── FLYER vs AGENT POSTERS ── */}
-        <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 22, margin: "40px 0" }} className="ca-sans">
-          <div className="ca-poster ca-flyer">
-            <p style={{ margin: 0, letterSpacing: 3, fontSize: 11, fontWeight: 800, textTransform: "uppercase" }}>The old billing</p>
-            <h2 className="ca-serif" style={{ margin: "4px 0 8px", fontSize: 26, textTransform: "uppercase" }}>The flyer way</h2>
-            <p style={{ margin: 0 }}>Post in a Facebook casting group. Wait for emails. The talent who would say yes is not in that group, so they never see it. Nobody replies.</p>
-            <p className="ca-cond" style={{ margin: "14px 0 0", fontSize: 20, color: "#a30f18", transform: "rotate(-3deg)", fontWeight: 800 }}>★ CLOSED ★ NO REPLIES ★</p>
-          </div>
-          <div className="ca-poster ca-agent">
-            <div className="ca-agent-head ca-sans" style={{ fontWeight: 800, fontSize: 14 }}>★ The Casting Agent way ★</div>
-            <p style={{ margin: 0, fontSize: 17 }}>
-              Give the agent the character off your call sheet. It digs Instagram, TikTok, Facebook, and X,
-              ranks people by who would actually say yes, and brings you batches to pick from.
-            </p>
-            <p className="ca-cond" style={{ margin: "14px 0 0", fontSize: 20, color: "#8a5f0c", fontWeight: 800 }}>★ NOW SHOWING: YOUR CAST ★</p>
-          </div>
+        {/* PROOF */}
+        <section className="ca-clip" style={{ margin: "44px 0" }}>
+          <p className="ca-sans" style={{ margin: 0, letterSpacing: 3, fontSize: 11, fontWeight: 800, textTransform: "uppercase", color: "#8a5f0c", textAlign: "center" }}>
+            ★ Houston ★ Dec 19, 2026 ★
+          </p>
+          <p className="ca-serif" style={{ fontSize: 20, margin: "10px 0 0", textAlign: "center" }}>
+            First live run: <strong>24 candidates in about an hour</strong>, ranked for a trade casting call, 6 pitches sent that morning. That run is now this agent.
+          </p>
         </section>
 
-        {/* ── HOW IT WORKS: THE FIVE ACTS ── */}
-        <p className="ca-sans" style={{ letterSpacing: 4, fontSize: 12, fontWeight: 800, textTransform: "uppercase", color: "#b97e14", margin: "44px 0 4px" }}>★ The playbill ★</p>
-        <h2 className="ca-serif ca-h2">How it works, <span className="red">in five acts</span></h2>
-        <div className="ca-sans" style={{ fontSize: 17 }}>
-          {[
-            ["I", "The brief.", "City, role, and the character specifics — African American man, 5'10\", beard. Whatever your call sheet says."],
-            ["II", "The dig.", "Role hashtags first, then the adjacent scenes — nightlife, dance classes, runway shows, acting classes — then the locals who tag talent."],
-            ["III", "The batch.", "Numbered candidates, 5 at a time, ranked by likelihood to say yes. You reply with numbers."],
-            ["IV", "The pitch.", "Picks get a pitch that sells what you built, how it helps them, and what they'd be part of."],
-            ["V", "The replies.", "Questions answered from the brief, yeses screened for date and terms, until the role is cast plus one backup."],
-          ].map(([n, t, d]) => (
-            <div className="ca-act" key={n}>
-              <div className="ca-actnum ca-serif">{n}</div>
-              <p style={{ margin: "10px 0 0" }}><strong>{t}</strong> {d}</p>
-            </div>
-          ))}
-        </div>
+        {/* DONE FOR YOU */}
+        <section className="ca-vip ca-sans">
+          <h2 className="ca-serif" style={{ margin: "0 0 10px", fontSize: "clamp(26px,5vw,36px)", textTransform: "uppercase", lineHeight: 1.05 }}>
+            Want it <span style={{ color: "#a30f18" }}>done for you?</span>
+          </h2>
+          <p style={{ fontSize: 17, margin: 0 }}>
+            We run the whole casting: batches, pitches from your account to your approved picks, replies worked until cast plus backup.
+            <strong> $499 setup + first month, then $199/month, no auto-charge.</strong> You sign in once in a session we run — no password in chat.
+          </p>
+        </section>
 
         <div className="ca-film" />
 
-        {/* ── $2 / x402 CALL SHEET ── */}
-        <section className="ca-sans" style={{ background: "#fffdf4", border: "3px solid #241611", borderRadius: 14, padding: "30px 28px 26px", boxShadow: "8px 10px 0 rgba(185,126,20,.55)" }}>
-          <div className="ca-price-badge">
-            <span className="ca-serif" style={{ fontSize: 30, fontWeight: 900, lineHeight: 1 }}>$2.00</span>
-            <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1 }}>PER BATCH OF 5</span>
-          </div>
-          <p style={{ margin: 0, letterSpacing: 4, fontSize: 12, fontWeight: 800, textTransform: "uppercase", color: "#b97e14" }}>★ For AI agents ★</p>
-          <h2 className="ca-serif" style={{ margin: "4px 0 10px", fontSize: "clamp(28px,5vw,38px)", textTransform: "uppercase", lineHeight: 1.05 }}>
-            $2.00 per <span style={{ color: "#a30f18" }}>batch of 5</span>
+        {/* AGENTS */}
+        <section className="ca-sans" style={{ fontSize: 16 }}>
+          <h2 className="ca-serif" style={{ margin: "0 0 8px", fontSize: 26, textTransform: "uppercase" }}>
+            AI agents: <span style={{ color: "#a30f18" }}>$2.00 / batch</span>
           </h2>
-          <p style={{ fontSize: 17 }}>
-            Not pennies per call. Two dollars buys a batch of 5 candidates dug for your role.
-            Need more? Another batch, another $2.00. Paid per batch via x402 in USDC on Base — no account, no API key.
+          <p style={{ margin: "0 0 12px" }}>
+            Pay per batch via x402 in USDC on Base. No account, no API key. Returns the dig plan, ranking criteria, batch format, and pitch template. Failed calls are never charged.
           </p>
-          <pre style={{ background: "#fff8ec", border: "2px dashed #b97e14", borderRadius: 10, padding: 16, overflowX: "auto", fontSize: 14, clear: "both" }}>
+          <pre style={{ background: "#fff8ec", border: "2px dashed #b97e14", borderRadius: 10, padding: 16, overflowX: "auto", fontSize: 14, margin: 0 }}>
 {`POST /api/${svc.slug}
-Content-Type: application/json
-
 ${JSON.stringify(svc.inputExample, null, 2)}`}
           </pre>
-          <p style={{ marginBottom: 0, fontSize: 17 }}>
-            Returns the platform dig plan, ranking criteria, batch format, and pitch template for that exact character.
-            Failed calls are never charged.
+          <p style={{ color: "#5c4a36", fontSize: 15 }}>
+            Straight talk: v1 fulfillment is operated — a real dig runs behind every batch. That&apos;s why candidates are ranked by who would say yes, not scraped by keyword.
           </p>
         </section>
 
-        {/* ── HOW YOU GET YOUR BATCH ── */}
-        <p className="ca-sans" style={{ letterSpacing: 4, fontSize: 12, fontWeight: 800, textTransform: "uppercase", color: "#b97e14", margin: "48px 0 4px" }}>★ From box office to cast ★</p>
-        <h2 className="ca-serif ca-h2">How you get <span className="red">your batch</span></h2>
-        <ol className="ca-sans" style={{ fontSize: 17, paddingLeft: 24 }}>
-          <li><strong>Pay $2.00 for a batch of 5.</strong> One batch, five candidates, dug for your role. Not pennies per call, not a subscription.</li>
-          <li><strong>Submit the character brief.</strong> The call-sheet specifics — look, age, height, build, hair, skills — plus city, date, and paid or trade. Example: African American man, 5&apos;10&quot;, beard, Houston, paid.</li>
-          <li><strong>We run the dig.</strong> The Casting Agent operation searches Instagram, TikTok, Facebook, and X — role hashtags first, then the adjacent scenes, then the locals who tag talent — and ranks everybody by likelihood to say yes.</li>
-          <li><strong>You get the numbered batch.</strong> Five candidates delivered to you, numbered 1–5, each with handle, profile link, why this person, a relevant post, and a yes-likelihood read. <strong>Same-day delivery</strong> on a complete brief.</li>
-          <li><strong>You pick numbers.</strong> Reply with the numbers you want. Want more looks? Another batch of 5 is another $2.00.</li>
-          <li><strong>Pitching is the done-for-you layer.</strong> DMs and reply-working run through your own accounts with your approval — $499 setup + first month, then $199/month, no auto-charge. The $2 batch itself is the candidates, delivered.</li>
-        </ol>
-        <p className="ca-sans" style={{ fontSize: 16, color: "#5c4a36" }}>
-          Straight talk on v1: fulfillment is operated, not an instant self-serve search box. A real dig runs behind
-          every batch — that is why the candidates are ranked by who would actually say yes, not scraped by keyword.
-          AI agents can also order through the x402 endpoint above at the same $2.00 per batch.
-        </p>
-
-        {/* ── PROOF: NEWSPAPER CLIPPING ── */}
-        <section className="ca-clip" style={{ margin: "48px 0" }}>
-          <p className="ca-sans" style={{ margin: 0, letterSpacing: 3, fontSize: 11, fontWeight: 800, textTransform: "uppercase", color: "#8a5f0c", textAlign: "center" }}>
-            ★ Opening night review ★ Houston ★ Dec 19, 2026 ★
-          </p>
-          <h2 className="ca-serif" style={{ margin: "6px 0 10px", fontSize: "clamp(28px,5vw,40px)", textTransform: "uppercase", textAlign: "center", lineHeight: 1.05 }}>
-            Proof, <span style={{ color: "#a30f18" }}>not promises</span>
-          </h2>
-          <p className="ca-serif" style={{ fontSize: 18, margin: 0 }}>
-            First live run, December 19, 2026, Houston: 24 candidates dug across 4 batches in about an hour —
-            models, bottle girls, heels-dance instructors — ranked for a trade casting call, 6 pitches sent the same morning.
-            That run is now this agent.
-          </p>
-        </section>
-
-        {/* ── DONE FOR YOU: VIP BOX ── */}
-        <section className="ca-vip">
-          <p className="ca-sans" style={{ margin: 0, letterSpacing: 4, fontSize: 12, fontWeight: 800, textTransform: "uppercase", color: "#b97e14" }}>★ The VIP box ★</p>
-          <h2 className="ca-serif" style={{ margin: "4px 0 12px", fontSize: "clamp(28px,5vw,40px)", textTransform: "uppercase", lineHeight: 1.05 }}>
-            Want it <span style={{ color: "#a30f18" }}>done for you?</span>
-          </h2>
-          <p className="ca-sans" style={{ fontSize: 17, margin: 0 }}>
-            The endpoint hands you the dig. The done-for-you layer runs the whole casting — batches, pitches from your own
-            accounts with your approval, replies worked until cast plus backup. <strong>$499 setup + first month, then
-            $199/month, no auto-charge.</strong> How your account connects: you sign in once in a session we run for you —
-            no API, no app to install, no password handed over in chat. Pitches go out from your own account, only to picks
-            you approved, and replies are worked until the role is cast plus one backup. The $2 batch needs no account at
-            all; connection only starts if you buy done-for-you.
-          </p>
-        </section>
-
-        <div className="ca-rule" style={{ marginTop: 52 }}><span>★ ★ ★</span></div>
+        <div className="ca-rule" style={{ marginTop: 48 }}><span>★ ★ ★</span></div>
+        <p style={{ textAlign: "center", margin: "0 0 28px" }}>{cta}</p>
 
         <footer className="ca-sans" style={{ color: "#8a7358", fontSize: 14, textAlign: "center" }}>
           <p className="ca-serif" style={{ fontSize: 18, color: "#241611", margin: "0 0 6px", letterSpacing: 2, textTransform: "uppercase" }}>★ {BRAND.name} ★</p>
           <p style={{ margin: "0 0 6px" }}>
-            {priceFor(svc)} per batch of 5 · Discovery: <a href="/.well-known/x402" style={{ color: "#a30f18" }}>/.well-known/x402</a> ·{" "}
+            {priceFor(svc)} per batch of 5 · <a href="/.well-known/x402" style={{ color: "#a30f18" }}>/.well-known/x402</a> ·{" "}
             <a href="/openapi.json" style={{ color: "#a30f18" }}>/openapi.json</a> · <a href="/llms.txt" style={{ color: "#a30f18" }}>/llms.txt</a>
           </p>
           <p style={{ margin: 0 }}>Sponsored by Back to the Domain — backtothedomain.store</p>
