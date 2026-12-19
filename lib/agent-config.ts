@@ -1,75 +1,53 @@
-// ============================================================================
-// AGENT CONFIG — the ONE file you edit to define your paid services.
-//
-// Every service you sell is an entry in SERVICES below. The homepage, the
-// /openapi.json document, and the /.well-known/x402 discovery file are all
-// generated from this list automatically — add a service here and it shows
-// up everywhere, ready for the Coinbase Bazaar / Agentic Market catalogs.
-//
-// To add a new paid endpoint:
-//   1. Add an entry here (slug, price, description, example input/output).
-//   2. Create lib/services/<slug>.ts with your logic (copy an example).
-//   3. Create app/api/<slug>/route.ts (copy an example route — 3 lines).
-// Full walkthrough: docs/ADD-A-SERVICE.md
-// ============================================================================
+// Casting Agent — service registry. Homepage, OpenAPI, and
+// /.well-known/x402 are generated from this list.
 
 export interface ServiceDef {
-  /** URL slug — the endpoint lives at /api/<slug> */
   slug: string;
-  /** Display name for the homepage and catalogs */
   name: string;
-  /** One-sentence pitch. This is what agent directories show buyers. */
   description: string;
-  /** Env var that overrides the price, e.g. PRICE_TEXT_INSIGHT */
   priceEnv: string;
-  /** Default price per call, e.g. "$0.05" */
   defaultPrice: string;
-  /** Example JSON input — used in docs, OpenAPI, and Bazaar discovery */
   inputExample: Record<string, unknown>;
-  /** JSON Schema properties for the input */
   inputSchema: Record<string, { type: string; description: string }>;
-  /** Required input field names */
   inputRequired: string[];
-  /** Example JSON output — used in docs, OpenAPI, and Bazaar discovery */
   outputExample: Record<string, unknown>;
 }
 
 export const SERVICES: ServiceDef[] = [
   {
-    slug: "text-insight",
-    name: "Text Insight",
+    slug: "casting-batch",
+    name: "Casting Batch — 5 candidates, dug for your role",
     description:
-      "Analyze any text: word count, reading time, top keywords, and a readability estimate. Pay per call — no API key, no account.",
-    priceEnv: "PRICE_TEXT_INSIGHT",
-    defaultPrice: "$0.05",
-    inputExample: { text: "Paste any article, post, or document text here." },
+      "AI casting for independent filmmakers: give the city, role, and character specifics from your call sheet; get a platform-by-platform dig plan (Instagram, TikTok, Facebook, X), yes-likelihood ranking criteria, a numbered batch-of-5 format, and a pitch template. $2.00 per batch of 5. No flyer, no waiting on emails.",
+    priceEnv: "PRICE_CASTING_BATCH",
+    defaultPrice: "$2.00",
+    inputExample: {
+      city: "Houston",
+      role: "Lead actor",
+      character_description: "African American man, 5'10\", beard, 30s, commanding presence",
+      date: "2027-03-15",
+      paid_or_trade: "paid",
+      production: "Independent feature, shooting in Houston",
+    },
     inputSchema: {
-      text: { type: "string", description: "The text to analyze (50,000 characters max)." },
+      city: { type: "string", description: "City where talent must be based or able to work." },
+      role: { type: "string", description: "Role being cast, e.g. lead actor, go-go dancer, model, extra." },
+      character_description: {
+        type: "string",
+        description: "Character specifics from the call sheet: look, age range, height, build, hair, skills, wardrobe notes.",
+      },
+      date: { type: "string", description: "Shoot or casting-call date (YYYY-MM-DD if known)." },
+      paid_or_trade: { type: "string", description: "'paid' or 'trade' (TFP: photos, footage, credit)." },
+      production: { type: "string", description: "Production name/type and what the filmmaker has built." },
     },
-    inputRequired: ["text"],
+    inputRequired: ["city", "role", "character_description"],
     outputExample: {
-      wordCount: 9,
-      readingTimeMinutes: 1,
-      topKeywords: ["article", "document", "paste"],
-      readability: "standard",
-    },
-  },
-  {
-    slug: "api-bridge",
-    name: "API Bridge (YOUR API HERE)",
-    description:
-      "Template bridge to any external API. Set UPSTREAM_API_URL and UPSTREAM_API_KEY, shape the request/response in lib/services/api-bridge.ts, rename this service, and it is ready to sell. Pay per call — no API key, no account.",
-    priceEnv: "PRICE_API_BRIDGE",
-    defaultPrice: "$0.25",
-    inputExample: { query: "What should your API look up or do?" },
-    inputSchema: {
-      query: { type: "string", description: "The query or instruction for the upstream API." },
-    },
-    inputRequired: ["query"],
-    outputExample: {
-      query: "What should your API look up or do?",
-      result: "Your upstream API result, shaped however you like.",
-      source: "demo-mode",
+      batchSize: 5,
+      pricePerBatch: "$2.00",
+      digPlan: "Platform-by-platform search angles and hashtags for the role and city.",
+      rankingCriteria: "Score by city match, character fit, recent relevant post, yes-likelihood.",
+      batchFormat: "Numbered candidates 1-5; filmmaker picks numbers; next batch on request.",
+      pitchTemplate: "Sells what the filmmaker built, how it helps the talent, what they'd be part of.",
     },
   },
 ];
@@ -84,15 +62,13 @@ export function priceFor(svc: ServiceDef): string {
   return process.env[svc.priceEnv] ?? svc.defaultPrice;
 }
 
-/** Public origin of this deployment, e.g. https://your-agent.vercel.app */
 export function serviceOrigin(): string {
-  return (process.env.SERVICE_ORIGIN ?? "http://localhost:3000").replace(/\/$/, "");
+  return (process.env.SERVICE_ORIGIN ?? "https://castingagent.vercel.app").replace(/\/$/, "");
 }
 
-/** Brand shown on the homepage, OpenAPI doc, and catalog listings. */
 export const BRAND = {
-  name: process.env.SERVICE_NAME ?? "Your Agent Service",
+  name: process.env.SERVICE_NAME ?? "Casting Agent",
   tagline:
     process.env.SERVICE_TAGLINE ??
-    "Pay-per-call tools for AI agents. Plug in your API, set your price.",
+    "The AI casting agent for independent filmmakers. Stop posting flyers and waiting on emails — hand the role to the agent.",
 };

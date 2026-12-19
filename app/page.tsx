@@ -1,42 +1,100 @@
 import { BRAND, SERVICES, priceFor } from "@/lib/agent-config";
 
-// The homepage is generated from lib/agent-config.ts — add a service
-// there and it appears here automatically.
+const sans = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif";
+
 export default function Home() {
-  const pre = {
-    background: "#12161f",
-    border: "1px solid #232a38",
-    borderRadius: 8,
-    padding: 16,
-    overflowX: "auto" as const,
-  };
+  const svc = SERVICES[0];
   return (
-    <main style={{ maxWidth: 760, margin: "0 auto", padding: "64px 24px 96px", lineHeight: 1.6 }}>
-      <h1 style={{ fontSize: 40, margin: "0 0 8px" }}>{BRAND.name}</h1>
-      <p style={{ fontSize: 20, color: "#9aa4b2", margin: "0 0 32px" }}>{BRAND.tagline}</p>
-      <p>
-        Pay-per-call services for AI agents, paid in USDC on Base via the{" "}
-        <a href="https://x402.org" style={{ color: "#6ea8fe" }} target="_blank" rel="noreferrer">
-          x402 protocol
-        </a>
-        . No API key, no account, no subscription. Call without payment and
-        you get an HTTP 402 with payment instructions; pay, retry, and the
-        result is yours. Failed calls are never charged.
+    <main style={{ maxWidth: 820, margin: "0 auto", padding: "56px 24px 96px", lineHeight: 1.6 }}>
+      <p style={{ fontFamily: sans, letterSpacing: 3, fontSize: 12, textTransform: "uppercase", color: "#b3541e", margin: 0 }}>
+        For independent filmmakers
+      </p>
+      <h1 style={{ fontSize: 52, lineHeight: 1.05, margin: "12px 0" }}>
+        Stop posting flyers.
+        <br />
+        Hand the role to the agent.
+      </h1>
+      <p style={{ fontSize: 20, color: "#5c4a36" }}>{BRAND.tagline}</p>
+
+      <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "36px 0", fontFamily: sans }}>
+        <div style={{ background: "#fff", border: "1px solid #ecd9bd", borderRadius: 14, padding: 20 }}>
+          <h2 style={{ marginTop: 0, fontSize: 18 }}>The flyer way</h2>
+          <p>Post in a Facebook casting group. Wait for emails. Sort the wrong people. Nobody replies.</p>
+        </div>
+        <div style={{ background: "#2b2118", color: "#fff8ec", borderRadius: 14, padding: 20 }}>
+          <h2 style={{ marginTop: 0, fontSize: 18 }}>The Casting Agent way</h2>
+          <p>
+            Give the agent the character off your call sheet. It digs Instagram, TikTok, Facebook, and X,
+            ranks people by who would actually say yes, and brings you batches to pick from.
+          </p>
+        </div>
+      </section>
+
+      <h2 style={{ fontSize: 30 }}>How it works</h2>
+      <ol style={{ fontFamily: sans, fontSize: 17 }}>
+        <li><strong>The brief.</strong> City, role, and the character specifics — African American man, 5&apos;10&quot;, beard. Whatever your call sheet says.</li>
+        <li><strong>The dig.</strong> Role hashtags first, then the adjacent scenes — nightlife, dance classes, runway shows, acting classes — then the locals who tag talent.</li>
+        <li><strong>The batch.</strong> Numbered candidates, 5 at a time, ranked by likelihood to say yes. You reply with numbers.</li>
+        <li><strong>The pitch.</strong> Picks get a pitch that sells what you built, how it helps them, and what they&apos;d be part of.</li>
+        <li><strong>The replies.</strong> Questions answered from the brief, yeses screened for date and terms, until the role is cast plus one backup.</li>
+      </ol>
+
+      <section style={{ background: "#fff", border: "2px solid #b3541e", borderRadius: 16, padding: 24, margin: "36px 0", fontFamily: sans }}>
+        <h2 style={{ marginTop: 0, fontSize: 28 }}>$2.00 per batch of 5</h2>
+        <p>
+          Not pennies per call. Two dollars buys a batch of 5 candidates dug for your role.
+          Need more? Another batch, another $2.00. Paid per batch via x402 in USDC on Base — no account, no API key.
+        </p>
+        <pre style={{ background: "#fff8ec", border: "1px solid #ecd9bd", borderRadius: 10, padding: 16, overflowX: "auto", fontSize: 14 }}>
+{`POST /api/${svc.slug}
+Content-Type: application/json
+
+${JSON.stringify(svc.inputExample, null, 2)}`}
+        </pre>
+        <p style={{ marginBottom: 0 }}>
+          Returns the platform dig plan, ranking criteria, batch format, and pitch template for that exact character.
+          Failed calls are never charged.
+        </p>
+      </section>
+
+      
+      <h2 style={{ fontSize: 30 }}>How you get your batch</h2>
+      <ol style={{ fontFamily: sans, fontSize: 17 }}>
+        <li><strong>Pay $2.00 for a batch of 5.</strong> One batch, five candidates, dug for your role. Not pennies per call, not a subscription.</li>
+        <li><strong>Submit the character brief.</strong> The call-sheet specifics — look, age, height, build, hair, skills — plus city, date, and paid or trade. Example: African American man, 5&apos;10&quot;, beard, Houston, paid.</li>
+        <li><strong>We run the dig.</strong> The Casting Agent operation searches Instagram, TikTok, Facebook, and X — role hashtags first, then the adjacent scenes, then the locals who tag talent — and ranks everybody by likelihood to say yes.</li>
+        <li><strong>You get the numbered batch.</strong> Five candidates delivered to you, numbered 1–5, each with handle, profile link, why this person, a relevant post, and a yes-likelihood read. <strong>Same-day delivery</strong> on a complete brief.</li>
+        <li><strong>You pick numbers.</strong> Reply with the numbers you want. Want more looks? Another batch of 5 is another $2.00.</li>
+        <li><strong>Pitching is the done-for-you layer.</strong> DMs and reply-working run through your own accounts with your approval — $499 setup + first month, then $199/month, no auto-charge. The $2 batch itself is the candidates, delivered.</li>
+      </ol>
+      <p style={{ fontFamily: sans, fontSize: 16, color: "#5c4a36" }}>
+        Straight talk on v1: fulfillment is operated, not an instant self-serve search box. A real dig runs behind
+        every batch — that is why the candidates are ranked by who would actually say yes, not scraped by keyword.
+        AI agents can also order through the x402 endpoint below at the same $2.00 per batch.
       </p>
 
-      {SERVICES.map((svc) => (
-        <section key={svc.slug}>
-          <h2 style={{ marginTop: 40 }}>
-            {svc.name} — {priceFor(svc)} per call
-          </h2>
-          <p>{svc.description}</p>
-          <pre style={pre}>
-            {`POST /api/${svc.slug}\nContent-Type: application/json\n\n${JSON.stringify(svc.inputExample, null, 2)}`}
-          </pre>
-          <p>Example response:</p>
-          <pre style={pre}>{JSON.stringify(svc.outputExample, null, 2)}</pre>
-        </section>
-      ))}
+      <h2 style={{ fontSize: 30 }}>Proof, not promises</h2>
+      <p style={{ fontFamily: sans, fontSize: 17 }}>
+        First live run, December 19, 2026, Houston: 24 candidates dug across 4 batches in about an hour —
+        models, bottle girls, heels-dance instructors — ranked for a trade casting call, 6 pitches sent the same morning.
+        That run is now this agent.
+      </p>
+
+      <h2 style={{ fontSize: 30 }}>Want it done for you?</h2>
+      <p style={{ fontFamily: sans, fontSize: 17 }}>
+        The endpoint hands you the dig. The done-for-you layer runs the whole casting — batches, pitches from your own
+        accounts with your approval, replies worked until cast plus backup. <strong>$499 setup + first month, then
+        $199/month, no auto-charge.</strong> The agent never blasts DMs on its own; outreach runs through your accounts,
+        approved by you.
+      </p>
+
+      <footer style={{ fontFamily: sans, color: "#8a7358", marginTop: 56, fontSize: 14 }}>
+        <p>
+          {BRAND.name} · {priceFor(svc)} per batch of 5 · Discovery: <a href="/.well-known/x402" style={{ color: "#b3541e" }}>/.well-known/x402</a> ·{" "}
+          <a href="/openapi.json" style={{ color: "#b3541e" }}>/openapi.json</a> · <a href="/llms.txt" style={{ color: "#b3541e" }}>/llms.txt</a>
+        </p>
+        <p>Sponsored by Back to the Domain — backtothedomain.store</p>
+      </footer>
     </main>
   );
 }
