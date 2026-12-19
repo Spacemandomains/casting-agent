@@ -109,7 +109,7 @@ export default function Home() {
         </p>
 
         {/* ── START HERE: TICKET STUB ── */}
-        <figure style={{ margin: "34px 0 6px", border: "6px solid #241611", outline: "3px solid #c9962e", borderRadius: 10, overflow: "hidden", boxShadow: "10px 12px 0 rgba(163,15,24,.85)", transform: "rotate(-.6deg)" }}>
+        <figure style={{ margin: "22px auto 2px", width: 230, maxWidth: "62vw", padding: 7, background: "#fffdf4", border: "2px dashed #c9962e", outline: "2px solid #241611", borderRadius: 4, boxShadow: "5px 6px 0 rgba(163,15,24,.85)", transform: "rotate(-2deg)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/director-chair.jpg" alt="A film director in a director's chair on set, reading a script in front of a red curtain" style={{ display: "block", width: "100%", height: "auto" }} />
         </figure>
