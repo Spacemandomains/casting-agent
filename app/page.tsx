@@ -132,9 +132,9 @@ export default function Home() {
           </p>
         </section>
 
-        <figure style={{ margin: "26px auto 2px", width: 230, maxWidth: "62vw", padding: 7, background: "#fffdf4", border: "2px dashed #c9962e", outline: "2px solid #241611", borderRadius: 4, boxShadow: "5px 6px 0 rgba(163,15,24,.85)", transform: "rotate(-2deg)" }}>
+        <figure style={{ margin: "26px auto 2px", width: 260, maxWidth: "70vw", padding: 7, background: "#fffdf4", border: "2px dashed #c9962e", outline: "2px solid #241611", borderRadius: 4, boxShadow: "5px 6px 0 rgba(163,15,24,.85)", transform: "rotate(-2deg)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/director-chair.jpg" alt="A film director in a director's chair on set, reading a script in front of a red curtain" style={{ display: "block", width: "100%", height: "auto" }} />
+          <img src="/wilfred-director-chair.jpg" alt="Wilfred in a green tracksuit sitting in a director's chair on set, looking at his phone in front of a red curtain" style={{ display: "block", width: "100%", height: "auto" }} />
         </figure>
 
         {/* HOW: 3 steps */}
